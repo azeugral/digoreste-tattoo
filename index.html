@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digoreste Tattoo · Marcelo Ataide, artista plástico e tatuador em Cuiabá e Brasília</title>
+<meta name="description" content="Marcelo Ataide, artista plástico há mais de 20 anos e tatuador em Cuiabá e Brasília: realismo em preto e cinza, old school, aquarela e pinturas sob encomenda.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ebe5d8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digoreste Tattoo · Da tela para a pele">
+<meta property="og:description" content="Marcelo Ataide, artista plástico há mais de 20 anos e tatuador em Cuiabá e Brasília: realismo em preto e cinza, old school, aquarela e pinturas sob encomenda.">
+<meta property="og:image" content="https://azeugral.github.io/digoreste-tattoo/img/og.jpg">
+<meta property="og:url" content="https://azeugral.github.io/digoreste-tattoo/">
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<link rel="preload" href="fonts/young.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/h/preto-velho.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<header class="topo" id="topo">
+  <nav class="menu menu-e" aria-label="Seções"><a href="#trabalhos">Tatuagens</a><a href="#pinturas">Pinturas</a><a href="#sobre">Sobre</a></nav>
+  <a class="marca" href="#inicio" aria-label="Digoreste Tattoo, início"><img src="img/marca.png" alt="Digoreste Tattoo" width="320" height="320"></a>
+  <nav class="menu menu-d" aria-label="Mais"><a href="#estudio">Cidades</a><a class="mc" href="#marcar">Orçamento</a></nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+</header>
+<div class="gaveta" id="gaveta" hidden>
+  <a href="#trabalhos">Tatuagens</a><a href="#pinturas">Pinturas</a><a href="#sobre">Sobre</a><a href="#estudio">Cidades</a>
+  <a class="bt bt-cor" href="#marcar">Pedir orçamento</a>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <h1 class="sr">Digoreste Tattoo, Marcelo Ataide, artista plástico e tatuador de realismo em preto e cinza em Cuiabá e Brasília</h1>
+  <p class="h-chapeu">Artista plástico e tatuador · Cuiabá e Brasília</p>
+  <p class="h-nome" aria-hidden="true">Digoreste</p>
+  <div class="h-grade">
+    <p class="h-onde" id="hOnde" aria-live="polite">Na tela</p>
+    <figure class="h-tela" aria-label="Da tela para a pele: as obras são pintadas por pinceladas">
+      <img id="hImg" src="img/h/preto-velho.webp" alt="Pintura em spray de um Preto Velho de chapéu e cachimbo" width="800" height="1000" fetchpriority="high" draggable="false">
+      <canvas id="hTela" aria-hidden="true"></canvas>
+    </figure>
+    <dl class="h-ficha" id="hFicha"><dt>Obra</dt><dd class="v" id="hT">Preto Velho</dd><dd class="s" id="hE">Spray sobre tela</dd></dl>
+  </div>
+  <div class="hero-base">
+    <p class="frase">Da tela para a pele.</p>
+    <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver tatuagens</a></div>
+  </div>
+</section>
+
+<section class="sec trabalhos" id="trabalhos">
+  <div class="cab rev">
+    <p class="chapeu">Na pele</p>
+    <h2>Tatuagens</h2>
+    <p class="lead">Realismo em preto e cinza, colorido, aquarela e old school. Toque numa peça para ver inteira.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar trabalhos">
+    <button class="on" data-f="todos">Todos</button><button data-f="pb">Preto e cinza</button><button data-f="cor">Colorido e aquarela</button><button data-f="os">Old school</button>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="centro"><button class="bt bt-linha" id="mais">Ver mais trabalhos</button></div>
+</section>
+
+<section class="sec pinturas" id="pinturas">
+  <div class="cab rev">
+    <p class="chapeu">Na tela</p>
+    <h2>Artista plástico há mais de 20 anos</h2>
+    <p class="lead">Spray, carvão, óleo pastel e aquarela. Tudo o que aprendi pintando vai junto para a pele.</p>
+  </div>
+  <div class="pt"><figure class="rev"><img src="img/t/preto-velho.webp" alt="Preto Velho, spray sobre tela" width="720" height="900"><figcaption><b>Preto Velho</b><span>Spray sobre tela</span></figcaption></figure><figure class="rev"><img src="img/t/ibejis.webp" alt="Ibejis, spray sobre tela, 150 x 120 cm" width="720" height="900"><figcaption><b>Ibejis</b><span>Spray sobre tela, 150 x 120 cm</span></figcaption></figure><figure class="rev"><img src="img/t/irineu.webp" alt="Mestre Irineu, óleo pastel" width="720" height="900"><figcaption><b>Mestre Irineu</b><span>Óleo pastel</span></figcaption></figure><figure class="rev"><img src="img/t/mestres.webp" alt="Mestres da ayahuasca, desenho sobre tela" width="720" height="900"><figcaption><b>Mestres da ayahuasca</b><span>Desenho sobre tela</span></figcaption></figure><figure class="rev"><img src="img/t/rosa.webp" alt="Rosa, aquarela, 21 x 29,7 cm" width="720" height="900"><figcaption><b>Rosa</b><span>Aquarela, 21 x 29,7 cm</span></figcaption></figure><figure class="rev"><img src="img/t/grafite.webp" alt="Grafite no centro espírita, spray em parede" width="720" height="900"><figcaption><b>Grafite no centro espírita</b><span>Spray em parede</span></figcaption></figure></div>
+  <div class="centro rev"><a class="bt bt-linha" href="https://wa.me/5565996115177?text=Ol%C3%A1%2C%20Marcelo!%20Quero%20encomendar%20uma%20pintura." target="_blank" rel="noopener">Encomendar uma pintura</a></div>
+</section>
+
+<section class="sec sobre" id="sobre">
+  <div class="cab rev">
+    <p class="chapeu">O artista</p>
+    <h2>Marcelo Ataide</h2>
+  </div>
+  <div class="sobre-in">
+    <figure class="s-foto rev"><img src="img/sobre.webp" alt="Marcelo Ataide tatuando com lanterna de cabeça" width="900" height="1125"></figure>
+    <div class="s-txt">
+      <p class="rev">Meu nome é Marcelo, tenho 43 anos. Sou artista plástico há mais de 20 anos e levo toda essa vivência para a pele.</p>
+      <p class="rev">Trabalho com realismo em preto e cinza, mas também faço old school, new traditional e aquarela. Cada projeto é desenhado do zero, para ter impacto e significado no seu corpo.</p>
+      <p class="rev">Atendo em Cuiabá e em Brasília. No Digorest Private Tattoo, também vou até você, com avaliação prévia do espaço.</p>
+      <blockquote class="rev">“A tatuagem vai além da estética. É sobre ressignificar histórias.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec marcar" id="marcar">
+  <div class="cab rev">
+    <p class="chapeu">Orçamento</p>
+    <h2>Vamos criar a sua peça</h2>
+    <p class="lead">Me conta a sua ideia e em qual cidade você está. Eu desenho do zero para o seu corpo.</p>
+  </div>
+  <ol class="passos"><li class="rev"><b>Consultoria</b><p>A gente conversa sobre a história e a área do corpo.</p></li><li class="rev"><b>Desenho</b><p>Eu crio a arte do zero, como faço nas minhas telas.</p></li><li class="rev"><b>Data</b><p>Marcamos em Cuiabá, em Brasília ou no seu endereço.</p></li><li class="rev"><b>Sessão</b><p>Realismo com tempo e cuidado, até a peça ficar pronta.</p></li></ol>
+  <form class="form rev" id="form" novalidate>
+    <p class="f-tit">Pedir orçamento</p>
+    <label class="campo"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+    <fieldset class="campo"><legend>Estilo</legend>
+      <div class="chips"><label><input type="radio" name="estilo" value="Realismo preto e cinza" checked><span>Realismo preto e cinza</span></label><label><input type="radio" name="estilo" value="Colorido"><span>Colorido</span></label><label><input type="radio" name="estilo" value="Aquarela"><span>Aquarela</span></label><label><input type="radio" name="estilo" value="Old school"><span>Old school</span></label><label><input type="radio" name="estilo" value="Fechamento"><span>Fechamento</span></label><label><input type="radio" name="estilo" value="Ainda não sei"><span>Ainda não sei</span></label></div>
+    </fieldset>
+    <fieldset class="campo"><legend>É cobertura?</legend>
+      <div class="chips">
+        <label><input type="radio" name="cob" value="Não" checked><span>Não</span></label>
+        <label><input type="radio" name="cob" value="Sim"><span>Sim</span></label>
+      </div>
+    </fieldset>
+    <div class="duas">
+      <label class="campo"><span>Local do corpo</span><input name="local" placeholder="Ex.: antebraço direito"></label>
+      <label class="campo"><span>Tamanho</span>
+        <select name="tamanho"><option>Até 10 cm</option><option selected>Médio (10 a 20 cm)</option><option>Grande (mais de 20 cm)</option><option>Fechamento</option></select></label>
+    </div>
+    <label class="campo"><span>Conte a sua ideia</span><textarea name="ideia" id="ideia" rows="4" placeholder="Conte a história, o tema e o lugar do corpo. Diga se é em Cuiabá, Brasília ou no seu endereço."></textarea></label>
+    <label class="campo"><span>Disponibilidade</span>
+      <select name="quando"><option>Qualquer dia</option><option>Dias de semana</option><option>Sábados</option></select></label>
+    <p class="erro" id="erro" hidden>Escreva o seu nome para continuar.</p>
+    <button class="bt bt-cor bt-largo" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+</section>
+
+<section class="sec onde" id="estudio">
+  <div class="cab rev">
+    <p class="chapeu">Onde eu atendo</p>
+    <h2>Cuiabá e Brasília</h2>
+    <p class="lead">Agenda dividida entre as duas cidades. Me chama no WhatsApp para saber a próxima data na sua.</p>
+  </div>
+  <div class="blocos rev">
+    <div class="bloco"><b>Cuiabá</b><p>Mato Grosso</p></div>
+    <div class="bloco"><b>Brasília</b><p>Distrito Federal</p></div>
+    <div class="bloco"><b>Private Tattoo</b><p>Atendimento particular no seu endereço, com avaliação prévia</p></div>
+  </div>
+  <div class="centro rev"><a class="bt bt-cor" href="https://wa.me/5565996115177" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p class="r-nome">Digoreste Tattoo</p>
+  <p>Artista plástico e tatuador · Cuiabá · Brasília</p>
+  <p class="ass">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><button class="bt bt-cor" id="lbQuero">Quero uma assim</button></figcaption></figure>
+  <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
+</div>
+
+<script src="js/obras.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
