@@ -4,10 +4,10 @@
 
   /* ---------- hero: da tela para a pele ----------
      Pinceladas grossas, médias e finas pintam a obra numa tela esticada (WebGL),
-     alternando pinturas do Marcelo e tatuagens. Pintura de 1,8 s, ciclo de 5 s. */
+     alternando pinturas do Marcelo e tatuagens. Primeiro o linho cobre a obra anterior, depois as pinceladas pintam a nova (1,95 s), ciclo de 5 s. */
   var hero = d.getElementById('inicio');
   var OB = [{"n": "preto-velho", "o": "Na tela", "t": "Preto Velho", "e": "Spray sobre tela", "alt": "Pintura em spray de um Preto Velho de chapéu e cachimbo"}, {"n": "onca", "o": "Na pele", "t": "Mulher e onça", "e": "Realismo preto e cinza", "alt": "Rosto de mulher sob a cabeça de uma onça, tatuado em preto e cinza"}, {"n": "irineu", "o": "Na tela", "t": "Mestre Irineu", "e": "Óleo pastel", "alt": "Retrato do Mestre Irineu em óleo pastel azul"}, {"n": "tigre", "o": "Na pele", "t": "Tigre", "e": "Realismo no peito", "alt": "Tigre rugindo tatuado no peito em preto e cinza"}, {"n": "ibejis", "o": "Na tela", "t": "Ibejis", "e": "Spray sobre tela, 150 x 120 cm", "alt": "Pintura dos Ibejis, os orixás gêmeos"}, {"n": "leao", "o": "Na pele", "t": "Leão e guerreiro", "e": "Realismo preto e cinza", "alt": "Meio rosto de leão e meio guerreiro tatuado no ombro"}, {"n": "mestres", "o": "Na tela", "t": "Mestres da ayahuasca", "e": "Desenho sobre tela", "alt": "Desenho em preto e branco de três mestres da ayahuasca"}, {"n": "gueixa", "o": "Na pele", "t": "Gueixa", "e": "Realismo preto e cinza", "alt": "Gueixa tatuada no antebraço em preto e cinza"}];
-  var CICLO = 5000, PINTA = 1800;
+  var CICLO = 5000, PINTA = 1950;
   var img = d.getElementById('hImg'), cv = d.getElementById('hTela');
   var fI = d.getElementById('hFicha'), hT = d.getElementById('hT'), hE = d.getElementById('hE'), hO = d.getElementById('hOnde');
   var gl = !reduz && cv.getContext('webgl', { premultipliedAlpha: true, antialias: false });
@@ -27,11 +27,15 @@
     'void main(){vec2 u=v;' +
     'float tr=n(vec2(u.x*420.,u.y*6.))*.5+n(vec2(u.x*6.,u.y*520.))*.5;vec3 linho=vec3(.95,.93,.88)-tr*.05;' +
     'vec3 c=temA>.5?texture2D(A,u).rgb:linho;' +
-    'float p1=clamp(P/.5,0.,1.),p2=clamp((P-.25)/.5,0.,1.),p3=clamp((P-.5)/.48,0.,1.);' +
+    // fase 1: um pincel largo de linho cobre a obra anterior até a tela ficar em branco
+    'float pr=clamp(P/.3,0.,1.);if(temA>.5){vec2 s0=pinc(u,pr,.15,-.85+sd,sd+11.);c=mix(c,linho*(.97+.05*s0.y),s0.x);c=mix(c,linho,smoothstep(.7,1.,pr));}' +
+    // fase 2: as três camadas pintam a obra nova
+    'float Q=temA>.5?clamp((P-.3)/.7,0.,1.):P;' +
+    'float p1=clamp(Q/.5,0.,1.),p2=clamp((Q-.25)/.5,0.,1.),p3=clamp((Q-.5)/.48,0.,1.);' +
     'vec2 s1=pinc(u,p1,.17,.62+sd,sd);c=mix(c,borra(u,.022)*(.9+.18*s1.y),s1.x);' +
     'vec2 s2=pinc(u,p2,.075,-.35+sd,sd+3.);c=mix(c,borra(u,.007)*(.93+.12*s2.y),s2.x);' +
     'vec2 s3=pinc(u,p3,.032,1.15-sd,sd+7.);c=mix(c,texture2D(B,u).rgb*(.95+.08*s3.y),s3.x);' +
-    'c=mix(c,texture2D(B,u).rgb,smoothstep(.86,1.,P));' +
+    'c=mix(c,texture2D(B,u).rgb,smoothstep(.86,1.,Q));' +
     'gl_FragColor=vec4(c,1.);}';
   var uP, uTemA, uSd, texA, texB, temA = 0, atual = -1;
   function textura(im) {
@@ -88,6 +92,15 @@
     setTimeout(function () { proxima(0); }, 150);
     setInterval(function () { if (!vis || d.hidden) return; proxima((atual + 1) % OB.length); }, CICLO);
     addEventListener('resize', function () { if (texB) desenha(1); });
+  } else {
+    /* sem WebGL: a obra troca com esmaecimento, o hero nunca fica parado */
+    var j = 0;
+    setInterval(function () {
+      if (d.hidden) return; j = (j + 1) % OB.length; var o = OB[j];
+      img.style.transition = 'opacity .35s'; img.style.opacity = 0; fI.classList.add('troca'); hO.classList.add('troca');
+      setTimeout(function () { img.src = 'img/h/' + o.n + '.webp'; img.alt = o.alt; hT.textContent = o.t; hE.textContent = o.e; hO.textContent = o.o;
+        img.style.opacity = 1; fI.classList.remove('troca'); hO.classList.remove('troca'); }, 360);
+    }, CICLO);
   }
   requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('pronto'); }, 30); });
 
